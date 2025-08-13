@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personal Finance Dashboard</title>
+    <!-- Use Inter font from Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS from CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+
+        /* Custom scrollbar for better aesthetics */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+    </style>
+    <script>
+        // Custom Tailwind configuration for colors
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#4A90E2', // Blue
+                        secondary: '#50E3C2', // Green
+                        danger: '#E74C3C', // Red
+                        light: '#F4F7F9',
+                        dark: '#1e293b',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-light text-slate-700 min-h-screen">
+
+    <!-- Dashboard Container -->
+    <div class="flex flex-col md:flex-row min-h-screen">
+
+        <!-- Sidebar Navigation -->
+        <aside class="w-full md:w-64 bg-white p-6 shadow-lg md:shadow-2xl flex-shrink-0">
+            <div class="flex items-center justify-center md:justify-start mb-6">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-8 h-8 text-primary">
+                    <path d="M12 2.25a.75.75 0 0 0-.75.75v2.25c0 .414.336.75.75.75s.75-.336.75-.75V3A.75.75 0 0 0 12 2.25ZM12 17.25a.75.75 0 0 0-.75.75v2.25c0 .414.336.75.75.75s.75-.336.75-.75V18a.75.75 0 0 0-.75-.75ZM4.5 12a.75.75 0 0 0-.75-.75H1.5a.75.75 0 0 0 0 1.5H3.75A.75.75 0 0 0 4.5 12ZM22.5 12a.75.75 0 0 0-.75-.75H19.5a.75.75 0 0 0 0 1.5h2.25a.75.75 0 0 0 .75-.75ZM12 7.5a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9ZM15.75 9a.75.75 0 0 0-.75-.75H13.5a.75.75 0 0 0 0 1.5h1.5a.75.75 0 0 0 .75-.75ZM15.75 14.25a.75.75 0 0 0-.75-.75H13.5a.75.75 0 0 0 0 1.5h1.5a.75.75 0 0 0 .75-.75ZM8.25 9a.75.75 0 0 0-.75-.75H6.75a.75.75 0 0 0 0 1.5h1.5a.75.75 0 0 0 .75-.75ZM8.25 14.25a.75.75 0 0 0-.75-.75H6.75a.75.75 0 0 0 0 1.5h1.5a.75.75 0 0 0 .75-.75Z" />
+                </svg>
+                <h2 class="text-xl font-bold ml-2 text-dark hidden md:block">Finance App</h2>
+            </div>
+            <nav>
+                <ul class="flex flex-row md:flex-col justify-between md:justify-start space-x-2 md:space-x-0 md:space-y-2 text-sm font-medium">
+                    <li>
+                        <a href="#" class="nav-link flex items-center p-3 rounded-lg hover:bg-light hover:text-primary transition-colors duration-200 active" data-section="dashboard-section">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-5 h-5 mr-3">
+                                <path d="M12 2a10 10 0 1010 10A10 10 0 0012 2zm1 15h-2v-6h2zm0-8h-2V7h2z" />
+                            </svg>
+                            <span class="hidden md:block">Dashboard</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" class="nav-link flex items-center p-3 rounded-lg hover:bg-light hover:text-primary transition-colors duration-200" data-section="transactions-section">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-5 h-5 mr-3">
+                                <path fill-rule="evenodd" d="M2.25 2.25a.75.75 0 0 0 0 1.5H3.75V21a.75.75 0 0 0 1.5 0V3.75h1.5a.75.75 0 0 0 0-1.5H5.25V.75a.75.75 0 0 0-1.5 0V2.25H2.25zm13.5 0a.75.75 0 0 0-.75.75V21a.75.75 0 0 0 1.5 0V3.75h1.5a.75.75 0 0 0 0-1.5h-2.25zM12 3.75a.75.75 0 0 0-.75.75V21a.75.75 0 0 0 1.5 0V4.5a.75.75 0 0 0-.75-.75zM8.25 3.75a.75.75 0 0 0-.75.75V21a.75.75 0 0 0 1.5 0V4.5a.75.75 0 0 0-.75-.75zm16.5 7.5a.75.75 0 0 0-.75.75v9a.75.75 0 0 0 1.5 0v-9a.75.75 0 0 0-.75-.75z" clip-rule="evenodd" />
+                            </svg>
+                            <span class="hidden md:block">Transactions</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" class="nav-link flex items-center p-3 rounded-lg hover:bg-light hover:text-primary transition-colors duration-200" data-section="savings-section">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-5 h-5 mr-3">
+                                <path fill-rule="evenodd" d="M12 2.25c-5.385 0-9.75 4.365-9.75 9.75s4.365 9.75 9.75 9.75 9.75-4.365 9.75-9.75S17.385 2.25 12 2.25ZM12.75 6a.75.75 0 0 0-1.5 0v6c0 .414.336.75.75.75h4.5a.75.75 0 0 0 0-1.5h-3.75V6Z" clip-rule="evenodd" />
+                            </svg>
+                            <span class="hidden md:block">Savings Goals</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="flex-1 p-6 md:p-8 overflow-y-auto">
+            
+            <!-- Dashboard Section -->
+            <section id="dashboard-section" class="space-y-8">
+                <header class="flex flex-col sm:flex-row justify-between items-start sm:items-center">
+                    <h1 class="text-3xl font-bold text-dark mb-4 sm:mb-0">Dashboard Overview</h1>
+                </header>
+
+                <!-- Financial Summary Cards -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <!-- Income Card -->
+                    <div class="card bg-white p-6 rounded-2xl shadow-xl hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-1">
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="text-lg font-semibold text-gray-500">Total Income</h3>
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-6 h-6 text-secondary">
+                                <path fill-rule="evenodd" d="M12 2.25a.75.75 0 0 1 .75.75v11.25a.75.75 0 0 1-1.5 0V3a.75.75 0 0 1 .75-.75ZM6.223 7.214a.75.75 0 0 0-.796 1.127l3.758 3.758a.75.75 0 0 0 1.127-.796l-3.758-3.758Z" clip-rule="evenodd" />
+                                <path fill-rule="evenodd" d="M16.277 7.214a.75.75 0 0 1 .796 1.127l-3.758 3.758a.75.75 0 0 1-1.127-.796l3.758-3.758Z" clip-rule="evenodd" />
+                            </svg>
+                        </div>
+                        <div class="text-4xl font-extrabold text-secondary mb-2">₹52,000</div>
+                        <p class="text-sm text-gray-400">This month</p>
+                    </div>
+
+                    <!-- Expenses Card -->
+                    <div class="card bg-white p-6 rounded-2xl shadow-xl hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-1">
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="text-lg font-semibold text-gray-500">Total Expenses</h3>
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-6 h-6 text-danger">
+                                <path fill-rule="evenodd" d="M12 21.75a.75.75 0 0 1-.75-.75V9.75a.75.75 0 0 1 1.5 0V21a.75.75 0 0 1-.75.75ZM6.223 16.786a.75.75 0 0 0 .796-1.127l3.758-3.758a.75.75 0 0 0-1.127.796l-3.758 3.758Z" clip-rule="evenodd" />
+                                <path fill-rule="evenodd" d="M16.277 16.786a.75.75 0 0 1-.796-1.127l3.758-3.758a.75.75 0 0 1 1.127.796l-3.758 3.758Z" clip-rule="evenodd" />
+                            </svg>
+                        </div>
+                        <div class="text-4xl font-extrabold text-danger mb-2">₹21,500</div>
+                        <p class="text-sm text-gray-400">This month</p>
+                    </div>
+
+                    <!-- Savings Card -->
+                    <div class="card bg-white p-6 rounded-2xl shadow-xl hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-1">
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="text-lg font-semibold text-gray-500">Total Savings</h3>
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-6 h-6 text-primary">
+                                <path fill-rule="evenodd" d="M12 2.25c-5.385 0-9.75 4.365-9.75 9.75s4.365 9.75 9.75 9.75 9.75-4.365 9.75-9.75S17.385 2.25 12 2.25ZM12.75 6a.75.75 0 0 0-1.5 0v6c0 .414.336.75.75.75h4.5a.75.75 0 0 0 0-1.5h-3.75V6Z" clip-rule="evenodd" />
+                            </svg>
+                        </div>
+                        <div class="text-4xl font-extrabold text-primary mb-2">₹30,500</div>
+                        <p class="text-sm text-gray-400">This month</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Transactions Section -->
+            <section id="transactions-section" class="hidden space-y-6">
+                <header>
+                    <h1 class="text-3xl font-bold text-dark">Transaction History</h1>
+                </header>
+
+                <!-- Transaction History Table -->
+                <div class="bg-white rounded-2xl shadow-xl overflow-hidden">
+                    <table class="w-full text-left">
+                        <thead class="bg-light uppercase text-xs text-gray-500">
+                            <tr>
+                                <th scope="col" class="px-6 py-4 font-semibold">Date</th>
+                                <th scope="col" class="px-6 py-4 font-semibold">Description</th>
+                                <th scope="col" class="px-6 py-4 font-semibold">Category</th>
+                                <th scope="col" class="px-6 py-4 font-semibold">Amount</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="border-b border-gray-100 hover:bg-gray-50 transition-colors duration-150">
+                                <td class="px-6 py-4 whitespace-nowrap">2024-05-12</td>
+                                <td class="px-6 py-4">Coffee Shop</td>
+                                <td class="px-6 py-4">Food & Dining</td>
+                                <td class="px-6 py-4 text-danger">-₹150</td>
+                            </tr>
+                            <tr class="border-b border-gray-100 hover:bg-gray-50 transition-colors duration-150">
+                                <td class="px-6 py-4 whitespace-nowrap">2024-05-11</td>
+                                <td class="px-6 py-4">Groceries</td>
+                                <td class="px-6 py-4">Groceries</td>
+                                <td class="px-6 py-4 text-danger">-₹2,500</td>
+                            </tr>
+                            <tr class="border-b border-gray-100 hover:bg-gray-50 transition-colors duration-150">
+                                <td class="px-6 py-4 whitespace-nowrap">2024-05-10</td>
+                                <td class="px-6 py-4">Monthly Income</td>
+                                <td class="px-6 py-4">Income</td>
+                                <td class="px-6 py-4 text-secondary">+₹26,000</td>
+                            </tr>
+                            <tr class="border-b border-gray-100 hover:bg-gray-50 transition-colors duration-150">
+                                <td class="px-6 py-4 whitespace-nowrap">2024-05-09</td>
+                                <td class="px-6 py-4">Internet Bill</td>
+                                <td class="px-6 py-4">Bills & Utilities</td>
+                                <td class="px-6 py-4 text-danger">-₹900</td>
+                            </tr>
+                            <tr class="border-b border-gray-100 hover:bg-gray-50 transition-colors duration-150">
+                                <td class="px-6 py-4 whitespace-nowrap">2024-05-08</td>
+                                <td class="px-6 py-4">Dinner with Friends</td>
+                                <td class="px-6 py-4">Food & Dining</td>
+                                <td class="px-6 py-4 text-danger">-₹1,200</td>
+                            </tr>
+                            <tr class="hover:bg-gray-50 transition-colors duration-150">
+                                <td class="px-6 py-4 whitespace-nowrap">2024-05-07</td>
+                                <td class="px-6 py-4">Shopping at Mall</td>
+                                <td class="px-6 py-4">Shopping</td>
+                                <td class="px-6 py-4 text-danger">-₹4,500</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Savings Section -->
+            <section id="savings-section" class="hidden space-y-6">
+                <header>
+                    <h1 class="text-3xl font-bold text-dark">Savings Goals</h1>
+                </header>
+
+                <!-- Savings Goals List -->
+                <div class="space-y-6">
+                    <!-- Goal Item 1 -->
+                    <div class="bg-white p-6 rounded-2xl shadow-xl">
+                        <div class="flex items-center justify-between mb-2">
+                            <h4 class="text-lg font-semibold text-gray-700">Vacation Fund</h4>
+                            <span class="text-sm font-medium text-gray-500">₹15,000 / ₹20,000</span>
+                        </div>
+                        <div class="w-full bg-light rounded-full h-2.5">
+                            <div class="bg-secondary h-2.5 rounded-full" style="width: 75%;"></div>
+                        </div>
+                    </div>
+
+                    <!-- Goal Item 2 -->
+                    <div class="bg-white p-6 rounded-2xl shadow-xl">
+                        <div class="flex items-center justify-between mb-2">
+                            <h4 class="text-lg font-semibold text-gray-700">New Laptop</h4>
+                            <span class="text-sm font-medium text-gray-500">₹20,000 / ₹50,000</span>
+                        </div>
+                        <div class="w-full bg-light rounded-full h-2.5">
+                            <div class="bg-secondary h-2.5 rounded-full" style="width: 40%;"></div>
+                        </div>
+                    </div>
+
+                    <!-- Goal Item 3 -->
+                    <div class="bg-white p-6 rounded-2xl shadow-xl">
+                        <div class="flex items-center justify-between mb-2">
+                            <h4 class="text-lg font-semibold text-gray-700">Emergency Fund</h4>
+                            <span class="text-sm font-medium text-gray-500">₹80,000 / ₹1,00,000</span>
+                        </div>
+                        <div class="w-full bg-light rounded-full h-2.5">
+                            <div class="bg-secondary h-2.5 rounded-full" style="width: 80%;"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- JavaScript for navigation logic -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const navLinks = document.querySelectorAll('.nav-link');
+            const sections = document.querySelectorAll('main > section');
+
+            function showSection(sectionId) {
+                // Hide all sections
+                sections.forEach(section => {
+                    section.classList.add('hidden');
+                });
+
+                // Show the selected section
+                const targetSection = document.getElementById(sectionId);
+                if (targetSection) {
+                    targetSection.classList.remove('hidden');
+                }
+
+                // Update active class on navigation links
+                navLinks.forEach(link => {
+                    link.classList.remove('active');
+                    link.classList.add('text-gray-500');
+                    link.classList.remove('text-primary');
+                });
+
+                const activeLink = document.querySelector(`.nav-link[data-section="${sectionId}"]`);
+                if (activeLink) {
+                    activeLink.classList.add('active');
+                    activeLink.classList.add('text-primary');
+                    activeLink.classList.remove('text-gray-500');
+                }
+            }
+
+            // Add event listeners to navigation links
+            navLinks.forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const sectionId = e.currentTarget.getAttribute('data-section');
+                    showSection(sectionId);
+                });
+            });
+
+            // Show the default section on page load
+            const defaultSectionId = 'dashboard-section';
+            showSection(defaultSectionId);
+        });
+    </script>
+</body>
+</html>
